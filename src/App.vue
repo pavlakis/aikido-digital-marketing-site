@@ -6,34 +6,71 @@
     </main>
 
     <footer class="footer" role="contentinfo">
-      <div class="container text-center">
-        <h2 class="h5 mb-2">AikidoDigital</h2>
-        <p class="mb-5">Membership management software for Aikido and martial arts organisations.</p>
-        <nav aria-label="Footer navigation" class="row g-4">
-          <div class="col-sm-4"><h2 class="h5">Product</h2><ul class="list-unstyled"><li><router-link to="/features">All Features</router-link></li><li v-for="feature in features" :key="feature.slug"><router-link :to="'/features#' + feature.slug">{{ feature.title }}</router-link></li></ul></div>
-          <div class="col-sm-4"><h2 class="h5">Reading</h2><ul class="list-unstyled"><li v-if="hasPublishedResources"><router-link to="/resources">Resources</router-link></li><li><router-link to="/whats-new">What’s New</router-link></li></ul></div>
-          <div class="col-sm-4"><h2 class="h5">Company</h2><ul class="list-unstyled"><li><router-link to="/about">About AikidoDigital</router-link></li><li><router-link to="/security-data-protection">Security &amp; Data Protection</router-link></li><li><router-link to="/contact">Contact</router-link></li></ul></div>
-        </nav>
-        <hr class="my-4" style="border-color: #444;">
-        <p class="mb-1">&copy; 2026 Aikido Digital Limited. All rights reserved.</p>
-        <div>
-          <router-link to="/privacy-policy" class="footer-link">Privacy Policy</router-link>
-          <span class="footer-sep" aria-hidden="true"> · </span>
-          <router-link to="/sub-processors" class="footer-link">Sub-Processors</router-link>
+      <div class="container">
+        <div class="footer-main">
+          <div class="footer-brand">
+            <p class="h5">AikidoDigital</p>
+            <p>Membership management software for Aikido and martial arts organisations.</p>
+          </div>
+          <nav class="footer-groups" aria-label="Footer navigation">
+            <div>
+              <h2 class="h5">Product</h2>
+              <ul>
+                <li v-for="link in productLinks" :key="link.hash">
+                  <router-link :to="'/features' + link.hash"
+                    :aria-current="featuresCurrent === link.hash ? (link.hash ? 'location' : 'page') : null">
+                    {{ link.label }}
+                  </router-link>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h2 class="h5">Company</h2>
+              <ul>
+                <li><router-link to="/about">About AikidoDigital</router-link></li>
+                <li><router-link to="/whats-new">What’s New</router-link></li>
+                <li v-if="hasPublishedResources"><router-link to="/resources">Resources</router-link></li>
+                <li><router-link to="/security-data-protection">Security &amp; Data Protection</router-link></li>
+                <li><router-link to="/contact">Contact</router-link></li>
+              </ul>
+            </div>
+          </nav>
+        </div>
+        <div class="footer-legal">
+          <p>&copy; 2026 Aikido Digital Limited. All rights reserved.</p>
+          <div class="footer-policies">
+            <router-link to="/privacy-policy">Privacy Policy</router-link>
+            <router-link to="/sub-processors">Sub-Processors</router-link>
+          </div>
         </div>
       </div>
     </footer>
   </div>
 </template>
 
-<script>
+<script setup>
+import { computed, onMounted, ref } from 'vue'
+import { useRoute } from 'vue-router'
 import NavBar from './components/NavBar.vue'
 import { hasPublishedResources } from './content/articles.mjs'
-import { features } from './content/features.mjs'
-export default {
-  components: { NavBar },
-  setup() { return { features, hasPublishedResources } }
-}
+
+const productLinks = [
+  { hash: '', label: 'All features' },
+  { hash: '#membership-management', label: 'Members and renewals' },
+  { hash: '#grading-management', label: 'Grading' },
+  { hash: '#attendance', label: 'Attendance' },
+  { hash: '#reporting', label: 'Reporting' },
+  { hash: '#organisation-management', label: 'Organisation structure' }
+]
+const route = useRoute()
+const mounted = ref(false)
+onMounted(() => { mounted.value = true })
+
+// URL fragments are available in the browser only, after the pre-rendered page hydrates.
+const featuresCurrent = computed(() => {
+  if (route.meta.path === '/features') return mounted.value ? route.hash : ''
+  return null
+})
 </script>
 
 <style>

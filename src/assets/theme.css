@@ -201,28 +201,47 @@ body {
 }
 
 .footer {
-    background-color: #1a1a1a;
-    color: white;
-    padding: 50px 0 30px;
+    background: #1a1a1a;
+    color: #fff;
+    padding-block: clamp(1.5rem, 4vw, 3rem) 1rem;
 }
-
-.footer > .container {
-    max-width: 56rem;
+.footer-main, .footer-groups {
+    display: grid;
+    gap: 1.25rem;
 }
-
-.footer .h5 {
-    color: var(--primary-orange);
-    margin-bottom: 20px;
-}
-
+.footer-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.footer .h5 { color: var(--primary-orange); font-weight: 650; }
+.footer-brand p:last-child { max-width: 36ch; margin: 0; }
+.footer ul { list-style: none; margin: 0; padding: 0; }
 .footer a {
-    color: #ccc;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: #eee;
     text-decoration: none;
-    transition: color 0.3s ease;
+    text-underline-offset: .22em;
 }
+.footer a:hover, .footer a:focus-visible, .footer a[aria-current] {
+    color: #fff;
+    text-decoration: underline;
+}
+.footer a:focus-visible { outline: 2px solid #ffaf71; outline-offset: 2px; }
+.footer-legal {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: .25rem 2rem;
+    margin-top: 1.25rem;
+    padding-top: .75rem;
+    border-top: 1px solid #555;
+    font-size: .9375rem;
+}
+.footer-legal p { margin: 0; }
+.footer-policies { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
 
-.footer a:hover {
-    color: var(--primary-orange);
+@media (min-width: 768px) {
+    .footer-main { grid-template-columns: 1fr 1.5fr; gap: 3rem; }
 }
 
 @media (max-width: 768px) {
@@ -285,7 +304,6 @@ body {
 .editorial-note { padding: 1rem 1.25rem; border-left: 4px solid #92501d; background: #fff4df; color: #49301c; }
 .draft-label { display: inline-block; padding: .2rem .65rem; background: #fff4df; color: #49301c; border-radius: .3rem; font-size: .875rem; }
 .features-section a:not(.btn), .marketing-copy a:not(.btn), .feature-card a { color: #754018; text-underline-offset: .2em; }
-.footer nav li { margin-bottom: .5rem; }
 @media (max-width: 991.98px) {
   .navbar-collapse { max-height: calc(100dvh - 70px); overflow-y: auto; padding-bottom: 1rem; }
   .navbar-nav .nav-link { padding-block: .65rem; }
