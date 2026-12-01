@@ -1,7 +1,8 @@
 <template>
-  <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top" role="navigation" aria-label="Main navigation">
+  <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top" aria-label="Main navigation"
+       @keydown.esc="closeWithEscape" @focusout="closeOnExit">
     <div class="container">
-      <router-link class="navbar-brand d-flex align-items-center" to="/" aria-label="AikidoDigital Home">
+      <router-link class="navbar-brand d-flex align-items-center" to="/" aria-label="AikidoDigital Home" @click="isOpen = false">
         <img src="/aikido-digital-32x32-small.png" alt="AikidoDigital logo" width="32" height="32" />
         <span class="brand"><span class="brand-a">Aikido</span><span class="brand-d">Digital</span></span>
       </router-link>
@@ -10,122 +11,69 @@
         ref="toggleButton"
         class="navbar-toggler"
         type="button"
-        @click="toggle"
-        :aria-expanded="isOpen.toString()"
+        @click="isOpen = !isOpen"
+        :aria-expanded="isOpen"
         aria-controls="navbarNav"
-        aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
+        :aria-label="isOpen ? 'Close navigation' : 'Open navigation'">
+        <span :class="isOpen ? 'btn-close' : 'navbar-toggler-icon'" aria-hidden="true"></span>
       </button>
 
-      <div :class="['collapse', 'navbar-collapse', { show: isOpen }]" id="navbarNav" ref="navPanel" @keydown="onKeydown">
+      <div id="navbarNav" class="collapse navbar-collapse" :class="{ show: isOpen }">
         <ul class="navbar-nav ms-auto align-items-lg-center">
-          <li class="nav-item"><router-link class="nav-link" to="/features">Product</router-link></li>
-          <li v-if="hasPublishedResources" class="nav-item"><router-link class="nav-link" to="/resources">Resources</router-link></li>
-          <li class="nav-item"><router-link class="nav-link" to="/whats-new">What’s New</router-link></li>
-          <li class="nav-item"><router-link class="nav-link" to="/about">About</router-link></li>
-          <li class="nav-item"><router-link class="nav-link" to="/contact">Contact</router-link></li>
+          <li v-for="link in links" :key="link.to" class="nav-item">
+            <router-link class="nav-link" :to="link.to" :aria-current="currentSection(link.to)" @click="isOpen = false">
+              {{ link.label }}
+            </router-link>
+          </li>
         </ul>
       </div>
     </div>
   </nav>
 </template>
 
-<script>
-import { ref, watch, onMounted, onBeforeUnmount, nextTick } from 'vue'
-import { hasPublishedResources } from '../content/articles.mjs'
+<script setup>
+import { ref, watch, onMounted, onBeforeUnmount } from 'vue'
 import { useRoute } from 'vue-router'
+import { hasPublishedResources } from '../content/articles.mjs'
 
-function getFocusableElements(container) {
-  if (!container) return []
-  return Array.from(
-    container.querySelectorAll(
-      'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])'
-    )
-  )
+const links = [
+  { to: '/features', label: 'Features' },
+  ...(hasPublishedResources ? [{ to: '/resources', label: 'Resources' }] : []),
+  { to: '/whats-new', label: 'What’s New' },
+  { to: '/about', label: 'About' },
+  { to: '/contact', label: 'Contact' }
+]
+const route = useRoute()
+const isOpen = ref(false)
+const toggleButton = ref(null)
+
+function currentSection(path) {
+  if (route.meta.path === path) return 'page'
+  if (route.meta.path?.startsWith(path + '/')) return 'location'
 }
 
-export default {
-  name: 'NavBar',
-  setup() {
-    const route = useRoute()
-    const isOpen = ref(false)
-    watch(() => route.fullPath, () => {
-      isOpen.value = false
-      document.removeEventListener('focusin', maintainFocus)
-    })
-    const navPanel = ref(null)
-    const toggleButton = ref(null)
-    let focusable = []
-
-    function open() {
-      isOpen.value = true
-      nextTick(() => {
-        focusable = getFocusableElements(navPanel.value)
-        if (focusable.length) focusable[0].focus()
-      })
-      document.addEventListener('focusin', maintainFocus)
-    }
-
-    function close() {
-      isOpen.value = false
-      toggleButton.value?.focus()
-      document.removeEventListener('focusin', maintainFocus)
-    }
-
-    function toggle() {
-      if (isOpen.value) close()
-      else open()
-    }
-
-    function maintainFocus(e) {
-      if (!isOpen.value || !navPanel.value) return
-      if (navPanel.value.contains(e.target) || toggleButton.value.contains(e.target)) return
-      // If focus moved outside, bring it back to first focusable
-      if (focusable.length) focusable[0].focus()
-      else toggleButton.value?.focus()
-    }
-
-    function onKeydown(e) {
-      if (!isOpen.value) return
-      if (e.key === 'Escape') {
-        e.preventDefault()
-        close()
-      }
-      if (e.key === 'Tab') {
-        // basic trapping
-        focusable = getFocusableElements(navPanel.value)
-        if (!focusable.length) return
-        const first = focusable[0]
-        const last = focusable[focusable.length - 1]
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault()
-          last.focus()
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault()
-          first.focus()
-        }
-      }
-    }
-
-    let desktopQuery
-    function onDesktopChange(event) {
-      if (event.matches) {
-        isOpen.value = false
-        document.removeEventListener('focusin', maintainFocus)
-      }
-    }
-    onMounted(() => {
-      desktopQuery = window.matchMedia('(min-width: 992px)')
-      desktopQuery.addEventListener('change', onDesktopChange)
-    })
-    onBeforeUnmount(() => {
-      document.removeEventListener('focusin', maintainFocus)
-      desktopQuery?.removeEventListener('change', onDesktopChange)
-    })
-
-    return { hasPublishedResources, isOpen, toggle, navPanel, toggleButton, onKeydown }
+function closeWithEscape() {
+  if (isOpen.value) {
+    isOpen.value = false
+    toggleButton.value.focus()
   }
 }
+
+function closeOnExit(event) {
+  if (!event.currentTarget.contains(event.relatedTarget)) isOpen.value = false
+}
+
+function resetMenu() {
+  isOpen.value = false
+}
+
+watch(() => route.fullPath, resetMenu)
+let desktopQuery
+onMounted(() => {
+  desktopQuery = window.matchMedia('(min-width: 992px)')
+  desktopQuery.addEventListener('change', resetMenu)
+})
+onBeforeUnmount(() => desktopQuery?.removeEventListener('change', resetMenu))
 </script>
 
 <style>
@@ -134,6 +82,15 @@ export default {
 .navbar-brand .brand { display: inline-block; margin-left: 0.5rem; }
 .navbar-brand .brand-a { color: #000000; }
 .navbar-brand .brand-d { color: #ff0000; }
-.nav-link:focus { outline: 3px solid #F27D2A; outline-offset: 2px; }
-body { padding-top: 70px; }
+.navbar-toggler {
+  display: inline-grid;
+  place-items: center;
+  min-width: 3rem;
+  min-height: 2.75rem;
+}
+.navbar-toggler .btn-close { padding: 0; opacity: 1; }
+.navbar .nav-link:focus-visible, .navbar .navbar-toggler:focus-visible {
+  outline: 3px solid #874418;
+  outline-offset: -2px;
+}
 </style>
