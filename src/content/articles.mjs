@@ -74,6 +74,7 @@ export const whatsNew = [
 ]
 
 export const resources = []
+export const hasPublishedResources = resources.some(entry => entry.status === 'published')
 
 export function visibleArticles(entries) {
   return entries.filter(entry => entry.status !== 'hidden').sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug))

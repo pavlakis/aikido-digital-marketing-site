@@ -20,7 +20,7 @@
       <div :class="['collapse', 'navbar-collapse', { show: isOpen }]" id="navbarNav" ref="navPanel" @keydown="onKeydown">
         <ul class="navbar-nav ms-auto align-items-lg-center">
           <li class="nav-item"><router-link class="nav-link" to="/features">Product</router-link></li>
-          <li class="nav-item"><router-link class="nav-link" to="/resources">Resources</router-link></li>
+          <li v-if="hasPublishedResources" class="nav-item"><router-link class="nav-link" to="/resources">Resources</router-link></li>
           <li class="nav-item"><router-link class="nav-link" to="/whats-new">What’s New</router-link></li>
           <li class="nav-item"><router-link class="nav-link" to="/about">About</router-link></li>
           <li class="nav-item"><router-link class="nav-link" to="/contact">Contact</router-link></li>
@@ -32,6 +32,7 @@
 
 <script>
 import { ref, watch, onMounted, onBeforeUnmount, nextTick } from 'vue'
+import { hasPublishedResources } from '../content/articles.mjs'
 import { useRoute } from 'vue-router'
 
 function getFocusableElements(container) {
@@ -122,7 +123,7 @@ export default {
       desktopQuery?.removeEventListener('change', onDesktopChange)
     })
 
-    return { isOpen, toggle, navPanel, toggleButton, onKeydown }
+    return { hasPublishedResources, isOpen, toggle, navPanel, toggleButton, onKeydown }
   }
 }
 </script>

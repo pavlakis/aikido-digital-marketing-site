@@ -267,7 +267,7 @@
       <h2 class="h3 mb-4">Explore the product</h2><FeatureLinks />
       <div class="row g-4 mt-4">
         <div class="col-md-6"><h2 class="h4">Follow the product</h2><p>Read product updates as they are published.</p><router-link to="/whats-new">Read What’s New</router-link></div>
-        <div class="col-md-6"><h2 class="h4">Support your administrators</h2><p>Explore practical guides for membership and grading teams.</p><router-link to="/resources">Explore Resources</router-link></div>
+        <div class="col-md-6"><h2 class="h4">Class attendance</h2><p>See how members check in and how instructors confirm who trained.</p><router-link to="/whats-new/attendance-register">Read the attendance walkthrough</router-link></div>
       </div>
     </div></section>
   </div>
