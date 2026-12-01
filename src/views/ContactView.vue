@@ -1,54 +1,107 @@
 <template>
-  <div style="padding-top: 0;">
-    <section class="py-5" role="region" aria-labelledby="contact-heading">
-      <div class="container">
-        <div class="row justify-content-center">
-          <div class="col-lg-8 text-center">
-            <h1 id="contact-heading" class="display-4 fw-bold text-dark mb-3">Contact AikidoDigital</h1>
-            <p class="lead text-muted mb-5">Have a question about AikidoDigital? Get in touch by email.</p>
-            <p class="mb-5"><router-link to="/security-data-protection">Security &amp; Data Protection</router-link> · <router-link to="/privacy-policy">Privacy Policy</router-link></p>
-            <div class="row g-4 justify-content-center">
-              <div class="col-lg-6">
-                <div class="p-4 bg-white rounded-3 shadow">
-                  <div class="feature-icon mx-auto mb-3">
-                    <i class="fas fa-envelope" aria-hidden="true"></i>
-                  </div>
-                  <h2 class="h4 fw-bold mb-3">Email Us</h2>
-                  <p class="text-muted mb-2">
-                    <a href="mailto:info@aikidodigital.com" class="text-decoration-none">info@aikidodigital.com</a>
-                  </p>
-                  <p class="text-muted">Include your organisation name and how we can help.</p>
-                </div>
-              </div>
-              <div class="col-lg-6">
-                <div class="p-4 bg-white rounded-3 shadow">
-                  <div class="feature-icon mx-auto mb-3">
-                    <i class="fab fa-twitter" aria-hidden="true"></i>
-                  </div>
-                  <h2 class="h4 fw-bold mb-3">Follow Us</h2>
-                  <p class="text-muted mb-2">
-                    <a href="https://twitter.com/aikidodigital" target="_blank" rel="noopener noreferrer" class="text-decoration-none">@aikidodigital</a>
-                  </p>
-                  <p class="text-muted">Connect with us on Twitter</p>
-                </div>
-              </div>
-            </div>
-          </div>
+  <div class="contact-page">
+    <form
+      class="contact-form"
+      name="contact"
+      method="POST"
+      data-netlify="true"
+      data-netlify-honeypot="bot-field"
+      aria-labelledby="contact-heading"
+    >
+      <input type="hidden" name="form-name" value="contact">
+      <p hidden>
+        <label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off"></label>
+      </p>
+
+      <header class="contact-header">
+        <h1 id="contact-heading">Contact AikidoDigital</h1>
+        <p>Ask a question or tell us what your dojo or organisation needs.</p>
+      </header>
+
+      <div class="row g-4">
+        <div class="col-sm-6">
+          <label for="contact-name" class="form-label">Your name</label>
+          <input id="contact-name" class="form-control" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="col-sm-6">
+          <label for="contact-email" class="form-label">Email address</label>
+          <input id="contact-email" class="form-control" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="col-12">
+          <label for="contact-organisation" class="form-label">Organisation <span>(optional)</span></label>
+          <input id="contact-organisation" class="form-control" name="organisation" type="text" autocomplete="organization">
+        </div>
+        <div class="col-12">
+          <label for="contact-message" class="form-label">Your message</label>
+          <textarea id="contact-message" class="form-control" name="message" rows="5" required></textarea>
         </div>
       </div>
-    </section>
+
+      <button class="btn btn-primary mt-4" type="submit">Send message</button>
+    </form>
   </div>
 </template>
 
-<script>
-export default {
-  name: 'ContactView'
-}
-</script>
-
 <style scoped>
-.page-content {
-  padding-top: 0;
+.contact-page {
+  padding: clamp(1.5rem, 5vw, 4rem) 1rem;
+  background: #f8f9fa;
+  color: var(--dark-gray);
+}
+
+.contact-form {
+  max-width: 44rem;
+  margin-inline: auto;
+  padding: clamp(1.25rem, 4vw, 3rem);
+  background: white;
+  border: 1px solid #ddd;
+  border-top: 0.3rem solid var(--primary-orange);
+  border-radius: 1rem;
+  box-shadow: 0 0.75rem 2rem rgb(38 38 38 / 7%);
+}
+
+.contact-header {
+  margin-bottom: 1.75rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid #ddd;
+}
+
+.contact-header h1 {
+  margin-bottom: 0.6rem;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+.contact-header p {
+  margin: 0;
+  color: #535353;
+}
+
+.form-label {
+  font-weight: 600;
+}
+
+.form-label span {
+  color: #595959;
+  font-weight: 400;
+}
+
+.form-control {
+  padding: 0.7rem 0.9rem;
+  border-color: #858585;
+}
+
+.form-control:focus,
+.btn:focus-visible {
+  outline: 3px solid #874418;
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+@media (max-width: 575.98px) {
+  .contact-form .btn {
+    width: 100%;
+  }
 }
 </style>
-

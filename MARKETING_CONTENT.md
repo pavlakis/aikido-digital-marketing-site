@@ -17,8 +17,8 @@ so always deploy the complete build output. No server runtime is needed.
 
 ## Current publication status
 
-The only published article is the Grading Authority product update in What’s New,
-dated 26 November 2026. The Resources collection is empty.
+What’s New includes the attendance register update (30 November 2026) and the
+Grading Authority update (26 November 2026). The Resources collection is empty.
 
 Product links lead to sections of the Features overview. The former standalone
 feature pages, including Digital Membership Cards, have been removed.

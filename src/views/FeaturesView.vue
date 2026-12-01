@@ -41,7 +41,7 @@
           <div class="col-lg-6">
             <div class="feature-card text-start">
               <div class="feature-icon"><i class="fas fa-clipboard-check" aria-hidden="true"></i></div>
-              <h2 class="h4 fw-bold mb-3">Attendance</h2>
+              <h2 id="attendance" class="h4 fw-bold mb-3">Attendance</h2>
               <p>Class attendance registers are designed to be fast and practical, with mobile-friendly attendance management that makes recording attendance every session realistic — not just an occasional exercise.</p>
               <p class="mb-0">That gives instructors and administrators a reliable attendance history to draw on for gradings, insurance queries or reporting.</p>
             </div>
