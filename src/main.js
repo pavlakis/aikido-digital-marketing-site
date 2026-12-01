@@ -8,5 +8,10 @@ const app = (document.getElementById('app').hasChildNodes() ? createSSRApp : cre
 app.use(router)
 router.isReady().then(() => {
   app.mount('#app')
-  router.afterEach(async () => { await nextTick(); document.getElementById('main')?.focus({ preventScroll: true }) })
+  router.afterEach(async to => {
+    await nextTick()
+    const section = document.getElementById(to.hash.slice(1))
+    const target = section || document.getElementById('main')
+    target?.focus({ preventScroll: true })
+  })
 })
