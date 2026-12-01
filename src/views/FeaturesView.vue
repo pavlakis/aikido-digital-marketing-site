@@ -25,7 +25,7 @@
               <div class="feature-icon"><i class="fas fa-sitemap" aria-hidden="true"></i></div>
               <h2 id="organisation-management" tabindex="-1" class="h4 fw-bold mb-3">Dojos &amp; Organisation Structure</h2>
               <p>Most Aikido associations aren't a single club — they're made up of affiliated dojos, each with their own venues, class schedules and instructor appointments, sitting within a wider regional or national structure.</p>
-              <p class="mb-0">AikidoDigital reflects that hierarchy directly: individual members belong to dojos, dojos belong to regions or associations, and associations report up to a national governing body — all managed in one place.</p>
+              <p class="mb-0">Members belong to dojos within a region or association. Your association can manage its records independently and include a national governing body if it has that affiliation.</p>
             </div>
           </div>
 

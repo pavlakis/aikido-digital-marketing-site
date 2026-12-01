@@ -23,12 +23,25 @@
     </section>
 
     <section class="structure section-space" aria-labelledby="structure-heading">
-      <div class="container">
-        <h2 id="structure-heading">From one member to the governing body</h2>
-        <p class="section-intro">Each level works with the records it needs. A member’s grading history stays with them when they move dojos.</p>
-        <ol class="structure-list" role="list">
-          <li v-for="level in levels" :key="level">{{ level }}</li>
-        </ol>
+      <div class="container structure-layout">
+        <div>
+          <h2 id="structure-heading">How your dojos fit together</h2>
+          <p class="section-intro">Members belong to dojos within an association or region. Your association can operate independently or affiliate with a governing body.</p>
+        </div>
+        <div class="structure-diagram" role="img"
+          aria-label="An association or region contains dojos, and each dojo has members. Affiliation with a governing body is optional.">
+          <div class="association-group">
+            Association or region
+            <div class="dojo-group">
+              Dojos
+              <div class="member-group">Members</div>
+            </div>
+          </div>
+          <div class="affiliation">
+            <span>Optional affiliation</span>
+            <strong>Governing body</strong>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -63,7 +76,6 @@ import OrganisationEnquiry from '../components/OrganisationEnquiry.vue'
 
 defineOptions({ name: 'HomeView' })
 
-const levels = ['Member', 'Dojo', 'Association or region', 'Governing body']
 const customers = [
   { name: 'Joint Aikikai Council', logo: 'joint-aikikai-council.jpg' },
   { name: 'British Birankai', logo: 'british-birankai.jpeg' },
@@ -161,31 +173,35 @@ const tasks = [
 
 .section-space { padding-block: clamp(2.25rem, 5vw, 4.25rem); }
 .section-space h2 { font-size: clamp(1.65rem, 3vw, 2.55rem); letter-spacing: -.035em; }
-.section-intro { margin: .65rem 0 1.65rem; }
-.structure-list, .customer-list { padding: 0; margin: 0; list-style: none; }
-
-.structure-list { display: grid; grid-template-columns: repeat(4, 1fr); }
-.structure-list li {
-  position: relative;
-  padding: 1.35rem 1rem 0 0;
-  font-size: 1.1rem;
+.section-intro { margin: .65rem 0 0; }
+.structure-layout, .structure-diagram { display: grid; gap: 1.5rem; }
+.structure-diagram { align-items: center; gap: 2rem; }
+.association-group, .dojo-group, .member-group {
+  padding: .75rem 1rem;
+  border: 1px solid #ad805f;
+  border-radius: .6rem;
   font-weight: 650;
 }
-.structure-list li::before, .structure-list li::after {
+.association-group { background: #fff1de; }
+.dojo-group { margin-top: .5rem; background: #fffaf4; }
+.member-group { margin-top: .5rem; background: white; }
+.affiliation {
+  position: relative;
+  padding: .65rem 1rem;
+  border: 1px dashed var(--accent);
+  border-radius: .6rem;
+}
+.affiliation::before {
   content: '';
   position: absolute;
-  top: .3rem;
-  left: .35rem;
+  left: 50%;
+  bottom: 100%;
+  height: calc(2rem + 1px);
+  border-left: 2px dashed var(--accent);
 }
-.structure-list li:not(:last-child)::before { width: 100%; border-top: 2px solid #ab6941; }
-.structure-list li::after {
-  width: .75rem;
-  height: .75rem;
-  border: .23rem solid var(--accent);
-  border-radius: 50%;
-  background: white;
-  transform: translate(-50%, calc(-50% + 1px));
-}
+.affiliation span { display: block; color: var(--accent); font-size: .95rem; }
+.affiliation strong { font-size: 1.1rem; }
+.customer-list { padding: 0; margin: 0; list-style: none; }
 
 .customers { padding-block: 1.5rem; background: #faf7f2; }
 .customers h2 { font-size: 1.12rem; }
@@ -197,17 +213,29 @@ const tasks = [
 .task-grid h3 { font-size: 1.32rem; }
 .task-grid p { max-width: 42ch; margin: 0; }
 
+@media (min-width: 576px) {
+  .structure-diagram { grid-template-columns: minmax(0, 1fr) auto; }
+  .affiliation::before {
+    left: auto;
+    right: 100%;
+    bottom: 50%;
+    width: calc(2rem + 1px);
+    height: 0;
+    border-left: 0;
+    border-top: 2px dashed var(--accent);
+  }
+}
+
+@media (min-width: 992px) {
+  .structure-layout { grid-template-columns: 4fr 5fr; align-items: center; gap: 4rem; }
+}
+
 @media (min-width: 768px) {
   .hero-layout { grid-template-columns: 1fr 1fr; }
   .task-grid { grid-template-columns: repeat(3, 1fr); }
 }
 
 @media (max-width: 767.98px) {
-  .structure-list { grid-template-columns: 1fr; }
-  .structure-list li { padding: 0 0 1rem 1.75rem; }
-  .structure-list li:last-child { padding-bottom: 0; }
-  .structure-list li::before, .structure-list li::after { top: .85rem; }
-  .structure-list li:not(:last-child)::before { width: 0; height: 100%; border: 0; border-left: 2px solid #ab6941; }
   .customer-list { grid-template-columns: repeat(3, 1fr); }
 }
 </style>
