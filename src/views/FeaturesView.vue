@@ -35,6 +35,7 @@
               <h2 id="grading-management" class="h4 fw-bold mb-3">Grades &amp; Instructor Records</h2>
               <p>Keep a complete, verifiable grading history for every member — Kyu and Dan grades, teaching titles and instructor appointments by dojo — with grade certificates generated digitally rather than issued by hand.</p>
               <p class="mb-0">When a member moves dojos, transfers to another association, or an instructor takes on a new appointment, their record moves with them.</p>
+              <router-link class="d-inline-block mt-3" to="/whats-new/grading-authority">See how grading authority works</router-link>
             </div>
           </div>
 
@@ -44,6 +45,7 @@
               <h2 id="attendance" class="h4 fw-bold mb-3">Attendance</h2>
               <p>Class attendance registers are designed to be fast and practical, with mobile-friendly attendance management that makes recording attendance every session realistic — not just an occasional exercise.</p>
               <p class="mb-0">That gives instructors and administrators a reliable attendance history to draw on for gradings, insurance queries or reporting.</p>
+              <router-link class="d-inline-block mt-3" to="/whats-new/attendance-register">Follow a class check-in</router-link>
             </div>
           </div>
 
@@ -78,7 +80,7 @@
             <div class="feature-card text-start">
               <div class="feature-icon"><i class="fas fa-chart-bar" aria-hidden="true"></i></div>
               <h2 id="reporting" class="h4 fw-bold mb-3">Reporting &amp; Insights</h2>
-              <p>Generate membership reports, grade reports, organisation statistics, and insurance or compliance reporting for for committee meetings, AGMs or a governing-body return.</p>
+              <p>Generate membership reports, grade reports, organisation statistics, and insurance or compliance reporting for committee meetings, AGMs or a governing-body return.</p>
               <p class="mb-0">Reporting is privacy-conscious by design: organisations get aggregated information by default, with controlled workflows for accessing more detailed data where appropriate.</p>
             </div>
           </div>
@@ -93,12 +95,14 @@
         </div>
       </div>
     </section>
+    <OrganisationEnquiry />
   </div>
 </template>
 
 <script>
 import FeatureLinks from '../components/FeatureLinks.vue'
-export default { name: 'FeaturesView', components: { FeatureLinks } }
+import OrganisationEnquiry from '../components/OrganisationEnquiry.vue'
+export default { name: 'FeaturesView', components: { FeatureLinks, OrganisationEnquiry } }
 </script>
 
 <style scoped>

@@ -54,10 +54,15 @@
         </div>
       </div>
     </section>
+    <OrganisationEnquiry />
   </div>
 </template>
 
 <script setup>
+import OrganisationEnquiry from '../components/OrganisationEnquiry.vue'
+
+defineOptions({ name: 'HomeView' })
+
 const levels = ['Member', 'Dojo', 'Association or region', 'Governing body']
 const customers = [
   { name: 'Joint Aikikai Council', logo: 'joint-aikikai-council.jpg' },
