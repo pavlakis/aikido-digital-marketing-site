@@ -37,17 +37,7 @@
         </div>
       </div>
     </section>
-    <section class="customers" aria-labelledby="customers-heading" data-nosnippet>
-      <div class="container">
-        <h2 id="customers-heading">Used by UK Aikido dojos and organisations</h2>
-        <ul class="customer-list" role="list">
-          <li v-for="customer in customers" :key="customer.name">
-            <img :src="'/logos/' + customer.logo" alt="" loading="lazy" width="144" height="96">
-            <span>{{ customer.name }}</span>
-          </li>
-        </ul>
-      </div>
-    </section>
+    <CustomerLogos />
 
     <section class="structure section-space" aria-labelledby="structure-heading">
       <div class="container structure-layout">
@@ -77,18 +67,11 @@
 </template>
 
 <script setup>
+import CustomerLogos from '../components/CustomerLogos.vue'
 import OrganisationEnquiry from '../components/OrganisationEnquiry.vue'
 
 defineOptions({ name: 'HomeView' })
 
-const customers = [
-  { name: 'Joint Aikikai Council', logo: 'joint-aikikai-council.jpg' },
-  { name: 'British Birankai', logo: 'british-birankai.jpeg' },
-  { name: 'United Kingdom Aikikai', logo: 'united-kingdom-aikikai.png' },
-  { name: 'Aikido Bedford', logo: 'aikido-bedford.jpg' },
-  { name: 'Leicester Aikikai', logo: 'leicester-aikikai.png' },
-  { name: 'British Aikikai', logo: 'british-aikikai.png' }
-]
 const tasks = [
   { title: 'Manage renewals', icon: 'far fa-calendar-days', to: '/features#membership-management', description: 'Members get an expiry reminder, renew online and receive a membership certificate.' },
   { title: 'Check grading authority', icon: 'fas fa-award', to: '/whats-new/grading-authority', description: 'Check which grades a visiting instructor can award before inviting them to sit on a grading panel.' },
@@ -194,29 +177,6 @@ const tasks = [
 }
 .affiliation span { display: block; color: var(--accent); font-size: .95rem; }
 .affiliation strong { font-size: 1.1rem; }
-.customers { padding-block: 1.5rem; background: #faf5ed; }
-.customers h2 { margin: 0 0 1rem; font-size: 1.25rem; }
-.customer-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: .75rem;
-  padding: 0;
-  margin: 0;
-  list-style: none;
-}
-.customer-list li {
-  display: grid;
-  justify-items: center;
-  align-content: start;
-  gap: .5rem;
-  padding: .8rem .5rem;
-  background: #fff;
-  border-radius: .5rem;
-  text-align: center;
-  line-height: 1.3;
-  font-weight: 600;
-}
-.customer-list img { display: block; width: 100%; max-width: 9rem; height: 6rem; object-fit: contain; }
 .task-grid { display: grid; gap: 1.5rem; margin-top: 1.25rem; }
 .task-grid article { display: flex; gap: 1rem; border-top: 1px solid var(--accent); padding-top: 1rem; }
 .task-grid i { flex: 0 0 1.7rem; text-align: center; margin-top: .2rem; color: var(--accent); font-size: 1.5rem; }
@@ -224,7 +184,6 @@ const tasks = [
 .task-grid p { max-width: 42ch; margin: 0; }
 
 @media (min-width: 576px) {
-  .customer-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .structure-diagram { grid-template-columns: minmax(0, 1fr) auto; }
   .affiliation::before {
     left: auto;
@@ -238,7 +197,6 @@ const tasks = [
 }
 
 @media (min-width: 992px) {
-  .customer-list { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .structure-layout { grid-template-columns: 4fr 5fr; align-items: center; gap: 4rem; }
 }
 
