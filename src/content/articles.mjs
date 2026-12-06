@@ -7,6 +7,7 @@
 export const whatsNew = [
   {
     slug: 'attendance-register',
+    enquiryTopic: 'attendance-register',
     title: 'Members can check in for class and your dojo confirms who trained',
     topic: 'Attendance register',
     summary: 'Can a parent check in two children who train in the same junior class? In AikidoDigital’s Check In, they can select both children, check the class and date, and submit both check-ins together. After class, the Chief Instructor can see both names in the attendance register and confirm who trained.',
@@ -40,6 +41,7 @@ export const whatsNew = [
   },
   {
     slug: 'grading-authority',
+    enquiryTopic: 'grading-authority',
     title: 'Grading Authority puts your association in charge of who can award each grade',
     topic: 'Instructor Grading Authority',
     summary: 'Can a visiting instructor award 1st dan at Saturday’s grading? For a registrar looking after several dojos, answering that question can mean searching old emails or ringing another officer. AikidoDigital’s new Grading Authority module brings your association’s policy and each instructor’s grading authority into one place.',

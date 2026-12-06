@@ -52,15 +52,12 @@
 import { computed, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import NavBar from './components/NavBar.vue'
+import { features } from './content/features.mjs'
 import { hasPublishedResources } from './content/articles.mjs'
 
 const productLinks = [
   { hash: '', label: 'All features' },
-  { hash: '#membership-management', label: 'Members and renewals' },
-  { hash: '#grading-management', label: 'Grading' },
-  { hash: '#attendance', label: 'Attendance' },
-  { hash: '#reporting', label: 'Reporting' },
-  { hash: '#organisation-management', label: 'Organisation structure' }
+  ...features.map(feature => ({ hash: '#' + feature.slug, label: feature.shortLabel }))
 ]
 const route = useRoute()
 const mounted = ref(false)

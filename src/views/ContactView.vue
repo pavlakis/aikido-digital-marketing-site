@@ -33,14 +33,29 @@
         </div>
         <div class="col-12">
           <label for="contact-message" class="form-label">Your message</label>
-          <textarea id="contact-message" class="form-control" name="message" rows="5" required></textarea>
+          <textarea id="contact-message" v-model="message" class="form-control" name="message" rows="5" required></textarea>
         </div>
       </div>
 
-      <button class="btn btn-primary mt-4" type="submit">Send message</button>
+      <button class="btn btn-primary btn-ink mt-4" type="submit">Send message</button>
     </form>
   </div>
 </template>
+
+<script setup>
+import { ref, watch } from 'vue'
+import { useRoute } from 'vue-router'
+import { enquiryTopics } from '../content/enquiries.mjs'
+
+const route = useRoute()
+const message = ref('')
+watch(() => route.query.topic, (topic, previous) => {
+  const previousQuestion = enquiryTopics.get(previous)?.question
+  if (!message.value || message.value === previousQuestion) {
+    message.value = enquiryTopics.get(topic)?.question || ''
+  }
+}, { immediate: true })
+</script>
 
 <style scoped>
 .contact-page {

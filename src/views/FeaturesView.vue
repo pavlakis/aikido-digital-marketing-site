@@ -5,18 +5,18 @@
         <div class="text-center mb-5">
           <h1 id="all-features-heading" class="display-4 fw-bold text-dark mb-3">One Platform for Your Entire Aikido Organisation</h1>
           <p class="lead text-muted" style="max-width: 800px; margin: 0 auto;">
-            AikidoDigital is built specifically for Aikido organisations, associations and governing bodies — not adapted from generic club-management software. Here's what it covers.
+            Manage membership renewals, grading, attendance and reporting across your dojos, association or governing body.
           </p>
         </div>
 
-        <section class="mb-5"><h2 class="h3 mb-4">Explore key capabilities</h2><FeatureLinks /></section>
+        <FeatureLinks />
         <div class="row g-4 mb-5">
           <div class="col-lg-6">
             <div class="feature-card text-start">
               <div class="feature-icon"><i class="fas fa-users" aria-hidden="true"></i></div>
-              <h2 id="membership-management" tabindex="-1" class="h4 fw-bold mb-3">Members</h2>
-              <p>Members apply and renew online, with their profile, membership status and expiry date kept in one reliable record. No more chasing paper forms or maintaining separate spreadsheets for who's paid and who hasn't.</p>
-              <p class="mb-0">Spend less time chasing renewals — AikidoDigital tracks membership expiry dates and automatically reminds members when it's time to renew, and generates membership certificates automatically once they do.</p>
+              <h2 id="membership-management" tabindex="-1" class="h4 fw-bold mb-3">Members and renewals</h2>
+              <p>Members receive an expiry reminder, renew online and get a membership certificate.</p>
+              <p class="mb-0">Registrars can check a member’s profile, membership status and expiry date in the same record, from their first online application through each renewal.</p>
             </div>
           </div>
 
@@ -43,8 +43,8 @@
             <div class="feature-card text-start">
               <div class="feature-icon"><i class="fas fa-clipboard-check" aria-hidden="true"></i></div>
               <h2 id="attendance" tabindex="-1" class="h4 fw-bold mb-3">Attendance</h2>
-              <p>Class attendance registers are designed to be fast and practical, with mobile-friendly attendance management that makes recording attendance every session realistic — not just an occasional exercise.</p>
-              <p class="mb-0">That gives instructors and administrators a reliable attendance history to draw on for gradings, insurance queries or reporting.</p>
+              <p>Members check in on their phones and the dojo confirms who trained. Parents can check in children who attend the same class together.</p>
+              <p class="mb-0">Instructors and administrators can use the verified attendance history for gradings, insurance queries and reporting.</p>
               <router-link class="d-inline-block mt-3" to="/whats-new/attendance-register">Follow a class check-in</router-link>
             </div>
           </div>

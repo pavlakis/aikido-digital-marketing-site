@@ -53,6 +53,18 @@ body {
     box-shadow: 0 4px 15px rgba(242, 125, 42, 0.3);
 }
 
+.btn-ink {
+    background: #26231f;
+    border-color: #26231f;
+    color: white;
+}
+
+.btn-ink:hover, .btn-ink:focus-visible {
+    background: #503220;
+    border-color: #503220;
+    color: white;
+}
+
 .btn-outline-primary {
     border-color: white;
     color: white;
