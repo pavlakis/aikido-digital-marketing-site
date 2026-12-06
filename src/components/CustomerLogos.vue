@@ -3,8 +3,8 @@
     <div class="container">
       <div class="customers-header">
         <h2 id="customers-heading">Used by UK Aikido dojos and organisations</h2>
-        <button v-if="ready" type="button" aria-controls="customer-logos" @click="toggleRotation">
-          {{ reducedMotion ? 'Show another logo' : paused ? 'Resume rotation' : 'Pause rotation' }}
+        <button v-if="reducedMotion" type="button" aria-controls="customer-logos" @click="swapLogo">
+          Show another logo
         </button>
       </div>
       <ul id="customer-logos" ref="list" class="customer-list" role="list">
@@ -32,8 +32,6 @@ const customers = [
 const visibleCount = 4
 const lineup = shallowRef(customers)
 const list = ref(null)
-const ready = ref(false)
-const paused = ref(false)
 const reducedMotion = ref(false)
 let motionPreference
 let timer
@@ -84,11 +82,6 @@ async function swapLogo() {
   }
 }
 
-function toggleRotation() {
-  if (reducedMotion.value) swapLogo()
-  else paused.value = !paused.value
-}
-
 function syncMotionPreference() {
   reducedMotion.value = motionPreference.matches
 }
@@ -98,9 +91,8 @@ onMounted(() => {
   syncMotionPreference()
   motionPreference.addEventListener('change', syncMotionPreference)
   lineup.value = shuffled(customers)
-  ready.value = true
   timer = window.setInterval(() => {
-    if (!paused.value && !reducedMotion.value && !document.hidden) swapLogo()
+    if (!reducedMotion.value && !document.hidden) swapLogo()
   }, 5000)
 })
 
