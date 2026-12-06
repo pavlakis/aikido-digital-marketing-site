@@ -1,349 +1,215 @@
 <template>
-  <div>
-    <!-- Hero Section -->
-    <section class="hero-section" role="banner">
+  <div class="home">
+    <section class="product-hero" aria-labelledby="home-heading">
+      <div class="container hero-layout">
+        <div>
+          <h1 id="home-heading">Membership management for Aikido organisations</h1>
+          <p class="hero-intro">Keep renewals, attendance and grading records together across your dojos.</p>
+          <div class="hero-actions">
+            <router-link to="/features" class="btn btn-primary btn-ink">Explore features</router-link>
+            <router-link to="/contact">Ask a question</router-link>
+          </div>
+        </div>
+        <section class="grading-example" aria-labelledby="grading-question">
+          <p class="example-label">Grading authority · Worked example</p>
+          <h2 id="grading-question">Who can award 1st dan on Saturday?</h2>
+          <dl class="grade-limits">
+            <div><dt>Association limit for Shidoin</dt><dd>2nd dan</dd></div>
+            <div><dt>This instructor’s grant</dt><dd>1st dan</dd></div>
+          </dl>
+          <p class="grade-result"><span aria-hidden="true">✓</span> Can award 1st dan</p>
+          <router-link to="/whats-new/grading-authority">See how grading authority works <span aria-hidden="true">→</span></router-link>
+        </section>
+      </div>
+    </section>
+
+    <section class="tasks section-space" aria-labelledby="tasks-heading">
       <div class="container">
-        <div class="row align-items-center">
-          <div class="col-lg-6">
-            <div class="hero-content">
-              <h1 class="display-4 fw-bold mb-4">Membership management for Aikido organisations</h1>
-              <p class="lead mb-4">AikidoDigital is membership management software for Aikido and martial arts organisations. Bring member administration, renewals, grading records, certificates, organisation structures and reporting together.</p>
-              <div class="d-flex gap-3 flex-wrap">
-                <router-link to="/features" class="btn btn-primary">Explore Features</router-link>
-              </div>
+        <h2 id="tasks-heading">Everyday work at your dojo</h2>
+        <div class="task-grid">
+          <article v-for="task in tasks" :key="task.to">
+            <i :class="task.icon" aria-hidden="true"></i>
+            <div>
+              <h3><router-link :to="task.to">{{ task.title }}</router-link></h3>
+              <p>{{ task.description }}</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <CustomerLogos />
+
+    <section class="structure section-space" aria-labelledby="structure-heading">
+      <div class="container structure-layout">
+        <div>
+          <h2 id="structure-heading">How your dojos fit together</h2>
+          <p class="section-intro">Members belong to dojos within an association or region. Your association can operate independently or affiliate with a governing body.</p>
+        </div>
+        <div class="structure-diagram" role="img"
+          aria-label="An association or region contains dojos, and each dojo has members. Affiliation with a governing body is optional.">
+          <div class="association-group">
+            Association or region
+            <div class="dojo-group">
+              Dojos
+              <div class="member-group">Members</div>
             </div>
           </div>
-          <div class="col-lg-6">
-            <div class="text-center">
-              <i class="fas fa-users-cog hero-icon" aria-hidden="true"></i>
-            </div>
+          <div class="affiliation">
+            <span>Optional affiliation</span>
+            <strong>Governing body</strong>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Trusted By Section -->
-    <section class="trusted-by-section" role="region" aria-labelledby="trusted-heading" data-nosnippet>
-      <div class="container">
-        <div class="text-center mb-5">
-          <h2 id="trusted-heading" class="display-5 fw-bold mb-4 trusted-section-heading">Trusted by Aikido Associations and Governing Bodies</h2>
-          <p class="lead trusted-section-lead">AikidoDigital is already used by national and regional Aikido organisations across the UK to manage their members, dojos and administration.</p>
-        </div>
-
-        <div class="row g-4 align-items-center justify-content-center">
-
-          <div class="col-lg-4 col-md-4 col-sm-4 col-6 text-center">
-            <div class="logo-container">
-              <div>
-                <img src="/logos/joint-aikikai-council.jpg" alt="Joint Aikikai Council Logo" class="logo-image" loading="lazy" width="192" height="192" />
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-4 col-sm-4 col-6 text-center">
-            <div class="logo-container">
-              <div>
-                <img src="/logos/british-birankai.jpeg" alt="British Birankai Logo" class="logo-image" loading="lazy" width="192" height="192" />
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-4 col-sm-4 col-6 text-center">
-            <div class="logo-container">
-              <div>
-                <img src="/logos/united-kingdom-aikikai.png" alt="United Kingdom Aikikai Logo" class="logo-image" loading="lazy" width="192" height="192" />
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-4 col-sm-4 col-6 text-center">
-            <div class="logo-container">
-              <div>
-                <img src="/logos/aikido-bedford.jpg" alt="Aikido Bedford Logo" class="logo-image" loading="lazy" width="192" height="192" />
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-4 col-sm-4 col-6 text-center">
-            <div class="logo-container">
-              <div>
-                <img src="/logos/leicester-aikikai.png" alt="Leicester Aikikai Logo" class="logo-image" loading="lazy" width="192" height="192" />
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-4 col-sm-4 col-6 text-center">
-            <div class="logo-container">
-              <div>
-                <img src="/logos/british-aikikai.png" alt="British Aikikai Logo" class="logo-image" loading="lazy" width="192" height="192" />
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- Core Value Proposition -->
-    <section class="features-section" role="region" aria-labelledby="value-prop-heading">
-      <div class="container">
-        <div class="text-center">
-          <h2 id="value-prop-heading" class="display-5 fw-bold text-dark mb-3">Built for the way Aikido organisations are actually structured</h2>
-          <p class="lead text-muted" style="max-width: 800px; margin: 0 auto;">
-            Aikido organisations aren't run like a single club. Most associations are made up of affiliated dojos, regional structures and a national or governing body overseeing standards, grading and insurance. AikidoDigital is designed around that reality - not adapted from generic club software.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Major Platform Areas -->
-    <section class="features-section" style="background-color: #ffffff;" role="region" aria-labelledby="platform-areas-heading">
-      <div class="container">
-        <div class="text-center mb-5">
-          <h2 id="platform-areas-heading" class="display-5 fw-bold text-dark mb-3">Everything Your Organisation Needs</h2>
-          <p class="lead text-muted">One platform, covering every part of running an Aikido organisation</p>
-        </div>
-        <div class="row g-4">
-          <div class="col-lg-4 col-md-6">
-            <div class="feature-card">
-              <div class="feature-icon"><i class="fas fa-users" aria-hidden="true"></i></div>
-              <h3 class="fw-bold mb-3">Members</h3>
-              <p>Every member's profile, grading history and membership status in one reliable record — no more scattered spreadsheets.</p>
-            </div>
-          </div>
-          <div class="col-lg-4 col-md-6">
-            <div class="feature-card">
-              <div class="feature-icon"><i class="fas fa-sitemap" aria-hidden="true"></i></div>
-              <h3 class="fw-bold mb-3">Dojos &amp; Organisation Structure</h3>
-              <p>Manage individual dojos, their venues and class schedules, all connected up to your regional and national structure.</p>
-            </div>
-          </div>
-          <div class="col-lg-4 col-md-6">
-            <div class="feature-card">
-              <div class="feature-icon"><i class="fas fa-graduation-cap" aria-hidden="true"></i></div>
-              <h3 class="fw-bold mb-3">Grades &amp; Instructor Records</h3>
-              <p>Keep a complete, verifiable record of Kyu and Dan grades, teaching titles and instructor appointments by dojo.</p>
-            </div>
-          </div>
-          <div class="col-lg-4 col-md-6">
-            <div class="feature-card">
-              <div class="feature-icon"><i class="fas fa-clipboard-check" aria-hidden="true"></i></div>
-              <h3 class="fw-bold mb-3">Attendance</h3>
-              <p>Fast, mobile-friendly attendance registers make it practical to record attendance every session, not just when it's convenient.</p>
-            </div>
-          </div>
-          <div class="col-lg-4 col-md-6">
-            <div class="feature-card">
-              <div class="feature-icon"><i class="fas fa-shield-alt" aria-hidden="true"></i></div>
-              <h3 class="fw-bold mb-3">Documentation &amp; Insurance</h3>
-              <p>Membership, instructor and venue insurance documentation generated and stored digitally, ready when you need it.</p>
-            </div>
-          </div>
-          <div class="col-lg-4 col-md-6">
-            <div class="feature-card">
-              <div class="feature-icon"><i class="fas fa-chart-bar" aria-hidden="true"></i></div>
-              <h3 class="fw-bold mb-3">Reporting &amp; Governance</h3>
-              <p>Give committees, registrars and governing bodies the reports they need, with appropriate controls over who can see what.</p>
-            </div>
-          </div>
-        </div>
-        <div class="text-center mt-5">
-          <router-link to="/features" class="btn btn-primary">See All Features</router-link>
-        </div>
-      </div>
-    </section>
-
-    <!-- Organisational Hierarchy -->
-    <section class="features-section" role="region" aria-labelledby="hierarchy-heading">
-      <div class="container">
-        <div class="text-center mb-5">
-          <h2 id="hierarchy-heading" class="display-5 fw-bold text-dark mb-3">One System, Every Level of Your Organisation</h2>
-          <p class="lead text-muted" style="max-width: 800px; margin: 0 auto;">
-            AikidoDigital reflects the real structure of an Aikido association — individual members belong to dojos, dojos belong to regions or associations, and associations report up to a national governing body. Each level gets the information relevant to its responsibilities, without duplicating admin work at every level.
-          </p>
-        </div>
-        <div class="row g-3 justify-content-center align-items-center text-center">
-          <div class="col-md-2 col-6">
-            <div class="feature-card py-4">
-              <i class="fas fa-user" aria-hidden="true" style="font-size:1.75rem; color: var(--primary-orange);"></i>
-              <div class="fw-bold mt-2">Member</div>
-            </div>
-          </div>
-          <div class="col-md-1 col-12 text-center d-none d-md-block">
-            <i class="fas fa-arrow-right" aria-hidden="true"></i>
-          </div>
-          <div class="col-md-2 col-6">
-            <div class="feature-card py-4">
-              <i class="fas fa-home" aria-hidden="true" style="font-size:1.75rem; color: var(--primary-orange);"></i>
-              <div class="fw-bold mt-2">Dojo</div>
-            </div>
-          </div>
-          <div class="col-md-1 col-12 text-center d-none d-md-block">
-            <i class="fas fa-arrow-right" aria-hidden="true"></i>
-          </div>
-          <div class="col-md-2 col-6">
-            <div class="feature-card py-4">
-              <i class="fas fa-sitemap" aria-hidden="true" style="font-size:1.75rem; color: var(--primary-orange);"></i>
-              <div class="fw-bold mt-2">Association / Region</div>
-            </div>
-          </div>
-          <div class="col-md-1 col-12 text-center d-none d-md-block">
-            <i class="fas fa-arrow-right" aria-hidden="true"></i>
-          </div>
-          <div class="col-md-2 col-6">
-            <div class="feature-card py-4">
-              <i class="fas fa-landmark" aria-hidden="true" style="font-size:1.75rem; color: var(--primary-orange);"></i>
-              <div class="fw-bold mt-2">Governing Body</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Administration & Automation Benefits -->
-    <section class="features-section" style="background-color: #ffffff;" role="region" aria-labelledby="admin-benefits-heading">
-      <div class="container">
-        <div class="text-center mb-5">
-          <h2 id="admin-benefits-heading" class="display-5 fw-bold text-dark mb-3">Spend Less Time on Repetitive Admin</h2>
-        </div>
-        <div class="row g-4">
-          <div class="col-lg-4 col-md-6">
-            <div class="feature-card">
-              <div class="feature-icon"><i class="fas fa-bell" aria-hidden="true"></i></div>
-              <p class="mb-0">Spend less time chasing renewals — AikidoDigital tracks membership expiry dates and automatically reminds members when it's time to renew.</p>
-            </div>
-          </div>
-          <div class="col-lg-4 col-md-6">
-            <div class="feature-card">
-              <div class="feature-icon"><i class="fas fa-file-alt" aria-hidden="true"></i></div>
-              <p class="mb-0">Replace paper forms and spreadsheets with online applications, renewals and up-to-date digital records.</p>
-            </div>
-          </div>
-          <div class="col-lg-4 col-md-6">
-            <div class="feature-card">
-              <div class="feature-icon"><i class="fas fa-certificate" aria-hidden="true"></i></div>
-              <p class="mb-0">Generate membership and grade certificates automatically, rather than producing them by hand.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Governance, Roles & Security -->
-    <section class="features-section" role="region" aria-labelledby="governance-heading">
-      <div class="container">
-        <div class="text-center mb-4">
-          <h2 id="governance-heading" class="display-5 fw-bold text-dark mb-3">The Right Access for the Right People</h2>
-          <p class="lead text-muted" style="max-width: 800px; margin: 0 auto;">
-            Registrars, organisation administrators, grade administrators, instructors, chairs and governing-body roles each have access appropriate to their responsibilities — no more, no less. Organisation registrars retain proper control over member data, with two-factor authentication, account protection and administrative audit logs in place to support organisations handling member and junior data responsibly.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Reporting & Insights -->
-    <section class="features-section" style="background-color: #ffffff;" role="region" aria-labelledby="reporting-heading">
-      <div class="container">
-        <div class="text-center mb-4">
-          <h2 id="reporting-heading" class="display-5 fw-bold text-dark mb-3">Reporting Your Committee Can Rely On</h2>
-          <p class="lead text-muted" style="max-width: 800px; margin: 0 auto;">
-            Produce membership reports, grade reports, organisation statistics and insurance or compliance reporting for committee meetings, AGMs and governing-body returns — without compiling it by hand.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Marketplace -->
-    <section class="features-section" role="region" aria-labelledby="marketplace-heading">
-      <div class="container text-center">
-        <h2 id="marketplace-heading" class="display-5 fw-bold text-dark mb-3">Grows With Your Organisation</h2>
-        <p class="lead text-muted" style="max-width: 800px; margin: 0 auto;">
-          As your organisation's needs develop, AikidoDigital's Marketplace lets you activate additional functionality when you need it, rather than paying for capability you don't. Event management functionality is currently in development.
-        </p>
-      </div>
-    </section>
-
-    <section class="features-section"><div class="container">
-      <h2 class="h3 mb-4">Explore the product</h2><FeatureLinks />
-      <div class="row g-4 mt-4">
-        <div class="col-md-6"><h2 class="h4">Follow the product</h2><p>Read product updates as they are published.</p><router-link to="/whats-new">Read What’s New</router-link></div>
-        <div class="col-md-6"><h2 class="h4">Support your administrators</h2><p>Explore practical guides for membership and grading teams.</p><router-link to="/resources">Explore Resources</router-link></div>
-      </div>
-    </div></section>
+    <OrganisationEnquiry />
   </div>
 </template>
 
-<script>
-import FeatureLinks from '../components/FeatureLinks.vue'
-export default {
-  components: { FeatureLinks },
-  name: 'HomeView'
-}
+<script setup>
+import CustomerLogos from '../components/CustomerLogos.vue'
+import OrganisationEnquiry from '../components/OrganisationEnquiry.vue'
+
+defineOptions({ name: 'HomeView' })
+
+const tasks = [
+  { title: 'Manage renewals', icon: 'far fa-calendar-days', to: '/features#membership-management', description: 'Members get an expiry reminder, renew online and receive a membership certificate.' },
+  { title: 'Check grading authority', icon: 'fas fa-award', to: '/whats-new/grading-authority', description: 'Check which grades a visiting instructor can award before inviting them to sit on a grading panel.' },
+  { title: 'Confirm attendance', icon: 'fas fa-user-group', to: '/whats-new/attendance-register', description: 'A parent can check in two children for the same class. After training, the instructor confirms who attended.' }
+]
 </script>
 
 <style scoped>
-.hero-icon {
-  font-size: 15rem;
-  opacity: 0.3;
+.home {
+  --ink: #26231f;
+  --accent: #873c14;
+  color: var(--ink);
 }
 
-@media (max-width: 992px) {
-  .hero-icon {
-    font-size: 10rem;
+.product-hero {
+  background: linear-gradient(115deg, #ffdbb4, #ffad66);
+  padding-block: clamp(1.25rem, 3vw, 3rem);
+}
+
+.hero-layout {
+  display: grid;
+  align-items: center;
+  gap: clamp(1.25rem, 4vw, 4rem);
+}
+
+.home h1, .home h2, .home h3 {
+  text-wrap: balance;
+  font-weight: 700;
+}
+
+.home h1 {
+  max-width: 18ch;
+  font-size: clamp(2.25rem, 4.4vw, 4rem);
+  line-height: 1.06;
+  letter-spacing: -.045em;
+}
+
+.hero-intro, .section-intro {
+  max-width: 53ch;
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+}
+
+.hero-intro { margin-block: .85rem 1.25rem; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; }
+
+.grading-example {
+  margin: 0;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  background: #fff;
+  border: 1px solid #bea58e;
+  border-radius: 1rem;
+  box-shadow: 0 .5rem 1.5rem rgb(60 36 16 / 9%);
+}
+
+.example-label { color: var(--accent); font-weight: 700; margin-bottom: .5rem; }
+.grading-example h2 { font-size: clamp(1.45rem, 2.4vw, 2rem); line-height: 1.15; }
+.grade-limits {
+  margin: 1rem 0 .7rem;
+  border: 1px solid #cec8c0;
+  border-radius: .5rem;
+}
+.grade-limits div { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; padding: .35rem .85rem; }
+.grade-limits div + div { border-top: 1px solid #ded9d2; }
+.grade-limits dt { font-weight: 400; }
+.grade-limits dd { margin: 0; white-space: nowrap; font-weight: 700; }
+.grade-result { background: #e8f1df; color: #19421d; padding: .45rem .85rem; border-radius: .4rem; font-weight: 700; margin-bottom: .75rem; }
+.grade-result span { margin-right: .4rem; }
+
+.home a:not(.btn) {
+  color: var(--accent);
+  font-weight: 650;
+  text-underline-offset: .2em;
+}
+.home a:focus-visible { outline: 3px solid #49301c; outline-offset: 4px; }
+
+.section-space { padding-block: clamp(1.5rem, 3vw, 3rem); }
+.section-space h2 { font-size: clamp(1.65rem, 3vw, 2.55rem); letter-spacing: -.035em; }
+.section-intro { margin: .65rem 0 0; }
+.structure-layout, .structure-diagram { display: grid; gap: 1.5rem; }
+.structure-diagram { align-items: center; gap: 2rem; }
+.association-group, .dojo-group, .member-group {
+  padding: .45rem .9rem;
+  border: 1px solid #ad805f;
+  border-radius: .6rem;
+  font-weight: 650;
+}
+.association-group { background: #fff1de; }
+.dojo-group { margin-top: .5rem; background: #fffaf4; }
+.member-group { margin-top: .5rem; background: white; }
+.affiliation {
+  position: relative;
+  padding: .65rem 1rem;
+  border: 1px dashed var(--accent);
+  border-radius: .6rem;
+}
+.affiliation::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  height: calc(2rem + 1px);
+  border-left: 2px dashed var(--accent);
+}
+.affiliation span { display: block; color: var(--accent); font-size: .95rem; }
+.affiliation strong { font-size: 1.1rem; }
+.task-grid { display: grid; gap: 1.5rem; margin-top: 1.25rem; }
+.task-grid article { display: flex; gap: 1rem; border-top: 1px solid var(--accent); padding-top: 1rem; }
+.task-grid i { flex: 0 0 1.7rem; text-align: center; margin-top: .2rem; color: var(--accent); font-size: 1.5rem; }
+.task-grid h3 { font-size: 1.32rem; margin-bottom: .35rem; }
+.task-grid p { max-width: 42ch; margin: 0; }
+
+@media (min-width: 576px) {
+  .structure-diagram { grid-template-columns: minmax(0, 1fr) auto; }
+  .affiliation::before {
+    left: auto;
+    right: 100%;
+    bottom: 50%;
+    width: calc(2rem + 1px);
+    height: 0;
+    border-left: 0;
+    border-top: 2px dashed var(--accent);
   }
 }
 
-@media (max-width: 768px) {
-  .hero-icon {
-    font-size: 8rem;
-    margin-top: 2rem;
-  }
-}
-
-@media (max-width: 576px) {
-  .hero-icon {
-    font-size: 6rem;
-  }
-}
-
-/* Logo sizing to match icon-based logos */
-.logo-image {
-  width: 6rem; /* increased for prominence */
-  height: 6rem;
-  min-height: 5.5rem; /* ensure consistent visual baseline */
-  max-height: 6rem;   /* prevent oversized images */
-  max-width: 100%;
-  object-fit: contain;
-  display: block; /* make centering reliable */
-  margin: 0 auto;
-  border-radius: 6px; /* subtle rounding for aesthetic */
+@media (min-width: 992px) {
+  .structure-layout { grid-template-columns: 4fr 5fr; align-items: center; gap: 4rem; }
 }
 
 @media (min-width: 768px) {
-  .logo-image {
-    width: 8rem;
-    height: 8rem;
-    min-height: 7.5rem;
-    max-height: 8rem;
-  }
+  .hero-layout { grid-template-columns: 1fr 1fr; }
+  .task-grid { grid-template-columns: repeat(3, 1fr); }
 }
 
-@media (min-width: 1200px) {
-  .logo-image {
-    width: 12rem;
-    height: 12rem;
-    min-height: 11.5rem;
-    max-height: 12rem;
-  }
+@media (max-width: 767.98px) {
+  .hero-actions { flex-direction: column; gap: .4rem; }
+  .hero-actions .btn { width: 100%; }
+  .hero-actions a:not(.btn) { padding-block: .35rem; }
+  .grading-example { padding: 1rem; }
+  .task-grid { gap: .9rem; }
 }
-
-.logo-container {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  gap: 0.25rem;
-  text-align: center;
-}
-
 </style>

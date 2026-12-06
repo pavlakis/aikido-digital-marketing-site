@@ -7,36 +7,40 @@
 
     <footer class="footer" role="contentinfo">
       <div class="container">
-        <div class="row">
-          <div class="col-lg-6 col-md-6 mb-4">
-            <h2 class="h5">AikidoDigital</h2>
+        <div class="footer-main">
+          <div class="footer-brand">
+            <p class="h5">AikidoDigital</p>
             <p>Membership management software for Aikido and martial arts organisations.</p>
-            <div class="social-icons">
-              <a href="https://twitter.com/aikidodigital" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><i class="fab fa-twitter" aria-hidden="true"></i></a>
+          </div>
+          <nav class="footer-groups" aria-label="Footer navigation">
+            <div>
+              <h2 class="h5">Product</h2>
+              <ul>
+                <li v-for="link in productLinks" :key="link.hash">
+                  <router-link :to="'/features' + link.hash"
+                    :aria-current="featuresCurrent === link.hash ? (link.hash ? 'location' : 'page') : null">
+                    {{ link.label }}
+                  </router-link>
+                </li>
+              </ul>
             </div>
-          </div>
-
-          <!-- Contact info moved to the right column and right-aligned on md+ -->
-          <div class="col-lg-6 col-md-6 mb-4 text-md-end">
-            <h2 class="h5">Connect</h2>
-            <p><i class="fas fa-envelope me-2" aria-hidden="true"></i><a href="mailto:info@aikidodigital.com">info@aikidodigital.com</a></p>
-            <p><i class="fab fa-twitter me-2" aria-hidden="true"></i><a href="https://twitter.com/aikidodigital" target="_blank" rel="noopener noreferrer">@aikidodigital</a></p>
-          </div>
+            <div>
+              <h2 class="h5">Company</h2>
+              <ul>
+                <li><router-link to="/about">About AikidoDigital</router-link></li>
+                <li><router-link to="/whats-new">What’s New</router-link></li>
+                <li v-if="hasPublishedResources"><router-link to="/resources">Resources</router-link></li>
+                <li><router-link to="/security-data-protection">Security &amp; Data Protection</router-link></li>
+                <li><router-link to="/contact">Contact</router-link></li>
+              </ul>
+            </div>
+          </nav>
         </div>
-        <nav aria-label="Footer navigation" class="row g-4">
-          <div class="col-sm-4"><h2 class="h5">Product</h2><ul class="list-unstyled"><li><router-link to="/features">All Features</router-link></li><li v-for="feature in features" :key="feature.slug"><router-link :to="'/features#' + feature.slug">{{ feature.title }}</router-link></li></ul></div>
-          <div class="col-sm-4"><h2 class="h5">Resources</h2><ul class="list-unstyled"><li><router-link to="/resources">Resources</router-link></li><li><router-link to="/whats-new">What’s New</router-link></li></ul></div>
-          <div class="col-sm-4"><h2 class="h5">Company</h2><ul class="list-unstyled"><li><router-link to="/about">About AikidoDigital</router-link></li><li><router-link to="/security-data-protection">Security &amp; Data Protection</router-link></li><li><router-link to="/contact">Contact</router-link></li></ul></div>
-        </nav>
-        <hr class="my-4" style="border-color: #444;">
-        <div class="row align-items-center">
-          <div class="col-md-6">
-            <p class="mb-0">&copy; 2026 Aikido Digital Limited. All rights reserved.</p>
-          </div>
-          <div class="col-md-6 text-md-end">
-            <router-link to="/privacy-policy" class="footer-link">Privacy Policy</router-link>
-            <span class="footer-sep" aria-hidden="true"> · </span>
-            <router-link to="/sub-processors" class="footer-link">Sub-Processors</router-link>
+        <div class="footer-legal">
+          <p>&copy; 2026 Aikido Digital Limited. All rights reserved.</p>
+          <div class="footer-policies">
+            <router-link to="/privacy-policy">Privacy Policy</router-link>
+            <router-link to="/sub-processors">Sub-Processors</router-link>
           </div>
         </div>
       </div>
@@ -44,13 +48,26 @@
   </div>
 </template>
 
-<script>
+<script setup>
+import { computed, onMounted, ref } from 'vue'
+import { useRoute } from 'vue-router'
 import NavBar from './components/NavBar.vue'
 import { features } from './content/features.mjs'
-export default {
-  components: { NavBar },
-  setup() { return { features } }
-}
+import { hasPublishedResources } from './content/articles.mjs'
+
+const productLinks = [
+  { hash: '', label: 'All features' },
+  ...features.map(feature => ({ hash: '#' + feature.slug, label: feature.shortLabel }))
+]
+const route = useRoute()
+const mounted = ref(false)
+onMounted(() => { mounted.value = true })
+
+// URL fragments are available in the browser only, after the pre-rendered page hydrates.
+const featuresCurrent = computed(() => {
+  if (route.meta.path === '/features') return mounted.value ? route.hash : ''
+  return null
+})
 </script>
 
 <style>

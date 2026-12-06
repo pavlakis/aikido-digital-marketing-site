@@ -23,7 +23,7 @@ for (const page of pages) {
   if (page.noindex) assert(html.includes('content="noindex, follow"'), `${page.path}: draft indexing`)
   if (page.props?.entry?.status === 'draft') assert(html.includes('Draft example'), `${page.path}: draft notice`)
   for (const match of html.matchAll(/href="(\/[^"#]*)(?:#[^"]*)?"/g)) {
-    const path = match[1]
+    const path = new URL(match[1], baseUrl).pathname
     if (path.startsWith('/assets/') || /\.[a-z0-9]+$/i.test(path)) await access(`dist${path}`)
     else assert(routes.has(path), `${page.path}: broken internal link ${path}`)
   }
