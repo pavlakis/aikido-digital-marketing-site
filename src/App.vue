@@ -22,6 +22,7 @@
                     {{ link.label }}
                   </router-link>
                 </li>
+                <li><router-link to="/pricing">Pricing</router-link></li>
               </ul>
             </div>
             <div>

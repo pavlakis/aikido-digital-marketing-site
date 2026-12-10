@@ -20,6 +20,10 @@
     <priority>0.8</priority>
   </url>
 
+  <url>
+    <loc>https://aikidodigital.com/pricing</loc>
+  </url>
+
   <!-- About Page -->
   <url>
     <loc>https://aikidodigital.com/about</loc>

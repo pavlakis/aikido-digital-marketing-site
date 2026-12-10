@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import puppeteer from 'puppeteer'
 import pa11y from 'pa11y'
+import { checkPricing } from './check-pricing.mjs'
 import { pages } from '../src/content/pages.mjs'
 const browser = await puppeteer.launch({ headless: true, ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}) })
 const errors = []
@@ -19,6 +20,7 @@ try {
       }
       console.log(`Responsive pages checked at ${width}px`)
     }
+    await checkPricing(tab)
     await tab.setViewport({ width: 390, height: 844 })
     await tab.goto('http://127.0.0.1:5173/', { waitUntil: 'networkidle0' })
     await tab.focus('.navbar-toggler')
@@ -76,7 +78,7 @@ try {
     assert.deepEqual(errors, [], 'Browser errors or hydration warnings')
   }
   const issues = []
-  for (const path of ['/', '/contact', '/features', '/whats-new', '/whats-new/grading-authority', '/resources', '/security-data-protection']) {
+  for (const path of ['/', '/contact', '/pricing', '/features', '/whats-new', '/whats-new/grading-authority', '/resources', '/security-data-protection']) {
     const result = await pa11y(`http://127.0.0.1:5173${path}`, { browser, standard: 'WCAG2AA', timeout: 30000 })
     issues.push(...result.issues.map(issue => ({ path, ...issue })))
   }
