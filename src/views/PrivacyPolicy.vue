@@ -5,7 +5,7 @@
 
         <h1 id="privacy-heading" class="display-5 fw-bold mb-1">Privacy Policy</h1>
         <p class="mb-1">Aikido Digital Limited</p>
-        <p class="text-muted mb-4"><small>Last updated: 6 July 2026</small></p>
+        <p class="text-muted mb-4"><small>Last updated: 10 December 2026</small></p>
 
         <!-- Table of Contents -->
         <nav class="toc mb-5" aria-label="Page contents">
@@ -51,7 +51,7 @@
         <section class="mb-4" aria-labelledby="roles">
           <h2 id="roles" class="h5 mt-4">3. Roles: Controller vs Processor</h2>
           <h3 class="h6 mt-3"><span class="scope-badge scope-website">Website</span> Controller</h3>
-          <p>When you visit our website, we act as a data controller.</p>
+          <p>Aikido Digital Limited is the data controller for enquiries you send through this website.</p>
           <h3 class="h6 mt-3"><span class="scope-badge scope-platform">Platform</span> Processor</h3>
           <p>When organisations, such as clubs and governing bodies, use our platform:</p>
           <ul>
@@ -66,8 +66,8 @@
         <section class="mb-4" aria-labelledby="data-collected">
           <h2 id="data-collected" class="h5 mt-4">4. Personal Data We Collect</h2>
 
-          <h3 class="h6 mt-3"><span class="scope-badge scope-website">Website</span> Website Data</h3>
-          <p>This marketing website does not collect any data from visitors.</p>
+          <h3 class="h6 mt-3"><span class="scope-badge scope-website">Website</span> Contact enquiries</h3>
+          <p>We only collect personal information on this website when you send us an enquiry. Our <router-link to="/contact">contact form</router-link> asks for your name, email address and message. You can also include your organisation’s name if you wish.</p>
 
           <h3 class="h6 mt-3"><span class="scope-badge scope-platform">Platform</span> Platform Data (on behalf of organisations)</h3>
           <p>The following categories of personal data may be processed on behalf of the organisation. All data is provided by the organisation or its members.</p>
@@ -140,11 +140,7 @@
         <section class="mb-4" aria-labelledby="how-we-use">
           <h2 id="how-we-use" class="h5 mt-4">6. How We Use Personal Data</h2>
           <h3 class="h6 mt-3"><span class="scope-badge scope-website">Website</span></h3>
-          <p>We use data to:</p>
-          <ul>
-            <li>Provide and maintain the website.</li>
-            <li>Ensure security and functionality.</li>
-          </ul>
+          <p>We use the details you send to respond to your enquiry and follow up on your request.</p>
           <h3 class="h6 mt-3"><span class="scope-badge scope-platform">Platform</span></h3>
           <p>We process data solely to:</p>
           <ul>
@@ -159,7 +155,8 @@
 
         <section class="mb-4" aria-labelledby="data-sharing">
           <h2 id="data-sharing" class="h5 mt-4">7. Data Sharing</h2>
-          <p>We only share personal data in the following circumstances:</p>
+          <h3 class="h6 mt-3"><span class="scope-badge scope-website">Website</span> Contact enquiries</h3>
+          <p>Netlify processes contact form submissions on our behalf.</p>
           <h3 class="h6 mt-3">A. Within the Platform</h3>
           <ul>
             <li>With authorised administrators.</li>
@@ -167,7 +164,7 @@
           </ul>
           <p>All sharing is controlled by the organisation and must comply with applicable GDPR obligations.</p>
           <h3 class="h6 mt-3">B. Service Providers (Sub-processors)</h3>
-          <p>We use trusted third-party providers for services such as email delivery, error monitoring, and performance monitoring. For a full list of third-party providers that process personal data on our behalf, see our <router-link to="/sub-processors">Sub-Processors page</router-link>.</p>
+          <p>We use trusted third-party providers for platform services such as email delivery, error monitoring, and performance monitoring. For the list of platform providers, see our <router-link to="/sub-processors">Sub-Processors page</router-link>.</p>
           <p>We may update our list of service providers from time to time.</p>
         </section>
 
@@ -175,7 +172,7 @@
 
         <section class="mb-4" aria-labelledby="international-transfers">
           <h2 id="international-transfers" class="h5 mt-4">8. International Data Transfers</h2>
-          <p>Our services are hosted in the United Kingdom.</p>
+          <p>Our membership platform is hosted in the United Kingdom.</p>
           <p>Where sub-processors operate outside the UK, we ensure appropriate safeguards are in place, such as UK International Data Transfer Agreements (IDTA) or equivalent legal mechanisms.</p>
         </section>
 
@@ -183,7 +180,7 @@
 
         <section class="mb-4" aria-labelledby="data-retention">
           <h2 id="data-retention" class="h5 mt-4">9. Data Retention</h2>
-          <p>Data retention is determined by the organisation acting as Data Controller. Some records may be required to be retained for a number of years in accordance with the organisation's own policies, legal obligations, or governing body requirements.</p>
+          <p>For membership records on the platform, data retention is determined by the organisation acting as Data Controller. Some records may be required to be retained for a number of years in accordance with the organisation's own policies, legal obligations, or governing body requirements.</p>
           <p>Following termination of the client relationship, we retain platform data for a limited period, after which it is securely deleted or anonymised in accordance with our retention policies. Specific retention periods following termination are set out in the Data Processing Agreement.</p>
           <p>Security and technical data, including IP addresses, device type records, and page-access history, is retained for the duration of the client relationship and deleted on the same schedule as other platform data.</p>
         </section>

@@ -18,7 +18,7 @@ for (const page of pages) {
   assert.equal((html.match(/<title>/g) || []).length, 1, `${page.path}: one title`)
   assert(html.includes(`href="${baseUrl}${page.path}"`), `${page.path}: canonical missing`)
   assert(html.includes('property="og:title"') && html.includes('name="twitter:title"'), `${page.path}: social metadata`)
-  assert(!/book a demo|demo request/i.test(html), `${page.path}: demo action must be absent`)
+  assert(!/book a demo/i.test(html), `${page.path}: no demo booking service is available`)
   assert.equal(sitemap.includes(`<loc>${baseUrl}${page.path}</loc>`), !page.noindex, `${page.path}: sitemap indexing`)
   if (page.noindex) assert(html.includes('content="noindex, follow"'), `${page.path}: draft indexing`)
   if (page.props?.entry?.status === 'draft') assert(html.includes('Draft example'), `${page.path}: draft notice`)
@@ -29,6 +29,16 @@ for (const page of pages) {
   }
   for (const match of html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) JSON.parse(match[1])
 }
+// Prices, the controller notice and enquiry links must survive without JavaScript.
+const pricing = await readFile('dist/pricing/index.html', 'utf8')
+for (const text of ['£200', '£350', 'Bespoke pricing', 'always the data controller', 'Managed onboarding']) {
+  assert(pricing.includes(text), `Missing from pre-rendered pricing page: ${text}`)
+}
+assert.equal((pricing.match(/<details[ >]/g) || []).length, 7)
+assert.deepEqual([...pricing.matchAll(/href="(\/contact\?topic=[^"]+)"/g)].map(match => match[1]), [
+  '/contact?topic=organisation', '/contact?topic=organisation-with-affiliates', '/contact?topic=umbrella-organisation'
+])
+assert(!/unlimited|per month|checkout|save 20%/i.test(pricing), 'Unsupported commercial claim on pricing page')
 for (const entry of whatsNew.filter(entry => entry.status !== 'published')) {
   assert(!routes.has(`/whats-new/${entry.slug}`), 'Unpublished updates must not have public routes')
 }

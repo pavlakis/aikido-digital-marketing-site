@@ -38,6 +38,7 @@ import { hasPublishedResources } from '../content/articles.mjs'
 
 const links = [
   { to: '/features', label: 'Features' },
+  { to: '/pricing', label: 'Pricing' },
   ...(hasPublishedResources ? [{ to: '/resources', label: 'Resources' }] : []),
   { to: '/whats-new', label: 'What’s New' },
   { to: '/about', label: 'About' },

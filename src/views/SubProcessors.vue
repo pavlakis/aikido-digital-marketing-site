@@ -2,7 +2,7 @@
   <div class="container py-5" role="article" aria-labelledby="sub-processors-heading">
     <h1 id="sub-processors-heading" class="display-5 fw-bold mb-4">Sub-Processors</h1>
 
-    <p class="lead">Last updated: June 26, 2026</p>
+    <p class="lead">Last updated: 10 December 2026</p>
 
     <section class="mb-4" aria-labelledby="intro">
       <h2 id="intro" class="h5">What is a Sub-Processor?</h2>
@@ -13,8 +13,9 @@
       </p>
       <p>
         The table below lists all third-party sub-processors that may handle personal data in connection with the
-        AikidoDigital platform (aikido.digital). This list applies to the platform only — this marketing website
-        (aikidodigital.com) does not collect or process personal data.
+        AikidoDigital platform (aikido.digital). On the marketing website (aikidodigital.com), we only collect
+        personal information when you send us an enquiry. Our <router-link to="/privacy-policy#data-collected">Privacy Policy</router-link>
+        explains what the contact form collects.
       </p>
     </section>
 
